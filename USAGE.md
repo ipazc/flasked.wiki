@@ -3,6 +3,7 @@ Here you can find useful information for the usage of `flasked`, with a few exam
 ***
 
 # BASIC USAGE
+
 ## Create GET, POST, DELETE, ... endpoints.
 ```python
 from flasked import Flasked
@@ -41,6 +42,39 @@ flasked.run()
 
 ***
 
+## Retrieve a RAW parameter from request
+```python
+from flasked import Flasked
+from flask import request
+
+class Foo():
+    def get(self):
+        parameter_value = request.args['parameter']
+        return "The parameter is {}".format(parameter_value)
+
+flasked = Flasked()
+flasked["/"] = Foo
+flasked.run()
+```
+
+
+***
+
+## Retrieve a value from URL path
+```python
+from flasked import Flasked
+
+class Foo():
+    def get(self, value1, value2):
+        return "The values are {}, {}".format(value1, value2)
+
+flasked = Flasked()
+flasked["/values/<value1>/<value2>/"] = Foo
+flasked.run()
+```
+
+***
+
 ## Retrieve a Binary file from request
 ```python
 from flasked import Flasked
@@ -58,7 +92,7 @@ flasked.run()
 
 ***
 
-## Return a binary file to request
+## Return a Binary file as response to request
 ```python
 from flasked import Flasked
 from flask import request, send_file
