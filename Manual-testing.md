@@ -10,7 +10,7 @@ When dealing with the creation of a REST API, sometimes it is wanted to test whe
 
 Suppose that we run a program like the following:
 
-```python3
+```python
 from flasked import Flasked
 from flask import request
 
@@ -43,7 +43,7 @@ The `-X` flag allows you to set the HTTP method to call.
 
 **In `requests`**
 
-```python3
+```python
 >>> import requests
 >>> response = requests.get("http://localhost:1025")
 >>> print(response.text)
@@ -75,7 +75,7 @@ The `-d` flag allows to set the content of the request body. Here is where the J
 
 **In `requests`**
 
-```python3
+```python
 >>> import requests
 >>> response = requests.get("http://localhost:1025", json={'name':'Ivan'})
 >>> print(response.text)
@@ -91,7 +91,7 @@ The `-d` flag allows to set the content of the request body. Here is where the J
 
 Sometimes it is required to send/retrieve files to/from REST API endpoints. Suppose we have the following API:
 
-```python3
+```python
 from flasked import Flasked
 from flask import request, send_file
 from io import BytesIO
@@ -135,7 +135,7 @@ The flag `-d` can hold any binary content. However, sometimes it is wanted to se
 
 **In `requests`**
 
-```python3
+```python
 >>> import requests
 >>> response = requests.post("http://localhost:1025", params={'fileid': 1}, data=b"Binary data!!")
 >>> print(response.text)
