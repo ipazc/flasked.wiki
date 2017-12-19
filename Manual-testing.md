@@ -119,16 +119,16 @@ This example is expecting an argument named `fileid` and a certain content in bi
 
 ** In `cURL` **
 ```bash
-> curl -X POST -H "Content-Type: application/octet-stream" -d "Binary Data!!" "http://localhost:1025/?fileid=1"
+> curl -X POST -H "Content-Type: application/octet-stream" --data-binary "Binary Data!!" "http://localhost:1025/?fileid=1"
 "File stored with id 1, content of file size was 0.01 KB"
 
 > curl -X GET "http://localhost:1025/?fileid=1"
 Binary Data!!
 
 ```
-The flag `-d` can hold any binary content. However, sometimes it is wanted to send the content of a file. This can be accomplished using the `@` operator:
+The flag `--data-binary` can hold any binary content. However, sometimes it is wanted to send the content of a file. This can be accomplished using the `@` operator:
 ```bash
-> curl -X POST -H "Content-Type: application/octet-stream" -d @"/path/to/file.jpg" "http://localhost:1025/?fileid=CUSTOM"
+> curl -X POST -H "Content-Type: application/octet-stream" --data-binary @"/path/to/file.jpg" "http://localhost:1025/?fileid=CUSTOM"
 "File stored with id CUSTOM, content of file size was 23.51 KB"
 ```
 
