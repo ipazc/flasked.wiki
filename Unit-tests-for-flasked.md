@@ -34,8 +34,8 @@ class TestApp(unittest.TestCase):
         # We haven't ran the application but we can still test it by using the `test_client`.
         client = self.flasked.flask_app.test_client()
         
-        # The test_client allows us to invoke the 
-        response = client.get()
+        # The test_client allows us to invoke the get() of any route.
+        response = client.get("/")
         response_json = json.loads(str(response.data, 'UTF-8'))
 
         self.assertEquals(response.status_code, 200)
